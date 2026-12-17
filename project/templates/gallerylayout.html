@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block title %}
+   {{ name }} Gallery
+{% endblock %}
+
+{% block main %}
+
+    <div class="wlc"><p id = "galleryhead">Welcome to the {{ name }} Gallery</p></div>
+
+    <form action= "{{ route_name }}" method="post">
+        <div class="mb-3">
+            <select class="form-select mx-auto w-auto" name="{{ name }}" style = "background-color: #CBC3E3; margin-bottom: 20px;">
+                <option disabled selected>{{ name }}</option>
+                {% for row in collection %}
+                    <option value="{{ row[0] }}">{{ row[0] }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" id = "galbtn">SELECT</button>
+        </div>
+
+    </form>
+
+    {% block div %}{% endblock %}
+
+{% endblock %}

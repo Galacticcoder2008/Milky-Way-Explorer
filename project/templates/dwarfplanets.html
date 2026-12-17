@@ -1,0 +1,19 @@
+{% extends "gallerylayout.html" %}
+
+
+{% block div %}
+    <div class="card mx-auto">
+        <img src="{{ path }}" class="card-img-top" alt="DWARF">
+        <div class="card-body">
+            <h5 class="card-title" style = "text-align: center:">{{ choice }}</h5>
+            <p class="card-text">DISTANCE: {{ dist }} {{ unit }}</p>
+        </div>
+    </div>
+
+    <div class = "intro" style = "margin-top: 10px">
+        {% for fact in facts %}
+            <p style = "text-align: center;" class = "fact"><i>{{ fact }}</i></p>
+        {% endfor %}
+    </div>
+
+{% endblock %}
